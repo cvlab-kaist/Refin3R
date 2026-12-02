@@ -24,8 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=71aaa41de295">
+  <link rel="stylesheet" href="style.css?v=16dbdae70816">
   <script src="app.js?v=23f01b8acdbb" defer></script>
+  <script src="pointcloud.js?v=1dd6ca690940" defer></script>
   <title>Refin3R: Geometry-Guided Refinement for Feed-Forward 3D Reconstruction</title>
 </head>
 <body>
@@ -36,6 +37,7 @@
     <a href="#teaser">Teaser</a>
     <a href="#method">Method</a>
     <a href="#qualitative">Qualitative Results</a>
+    <a href="#pointclouds">3D Point Clouds</a>
     <a href="#quantitative">Quantitative Results</a>
     <a href="#contributions">Contributions</a>
     <a href="#bibtex">BibTeX</a>
@@ -226,6 +228,49 @@
           </div>
           <p class="sr-only" id="scene-status" role="status" aria-live="polite" aria-atomic="true">ScanNet++, 1 of 5</p>
           <noscript><p class="no-script-note"><a href="assets/images/qualitative-results.webp">View results for all five datasets</a>.</p></noscript>
+        </div>
+
+        <div class="pc-viewer" id="pointclouds" aria-labelledby="pointclouds-title">
+          <div class="pc-heading">
+            <h3 id="pointclouds-title">Interactive 3D Point Clouds</h3>
+            <p>Depth Anything 3 and Refin3R (w/ DA3) in the same scene, under one shared camera. Top: RGB; bottom: error against the ground truth.</p>
+          </div>
+          <div class="dataset-tabs pc-tabs" role="tablist" aria-label="Point cloud dataset">
+            <button type="button" role="tab" aria-selected="true" aria-controls="pc-stage" data-pc-scene="0">ScanNet++</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="pc-stage" data-pc-scene="1" tabindex="-1">ETH3D</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="pc-stage" data-pc-scene="2" tabindex="-1">Tanks and Temples</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="pc-stage" data-pc-scene="3" tabindex="-1">4D-DRESS</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="pc-stage" data-pc-scene="4" tabindex="-1">MV-dVRK</button>
+          </div>
+          <div class="pc-toolbar">
+            <div class="pc-legend">
+              <span class="pc-legend-unit">Error (cm)</span>
+              <span class="pc-legend-bar" aria-hidden="true"></span>
+              <span class="pc-legend-ticks"><span>0</span><span class="pc-legend-max">10</span></span>
+            </div>
+            <div class="pc-tools">
+              <label class="pc-size-label">Point size <input class="pc-size" type="range" min="1" max="6" step="0.5" value="2"></label>
+              <button type="button" class="pc-reset">Reset view</button>
+            </div>
+          </div>
+          <div class="pc-stage" id="pc-stage" role="tabpanel" aria-label="Point cloud comparison">
+            <canvas class="pc-canvas" aria-label="Interactive 3D point clouds. Drag to rotate, right-drag to pan, click and then scroll to zoom."></canvas>
+            <div class="pc-labels" aria-hidden="true">
+              <div class="pc-label"><b>Depth Anything 3</b><span data-pc-stat="da3_pmap"></span></div>
+              <div class="pc-label pc-label-ours"><b>Refin3R <em>(w/ DA3)</em></b><span data-pc-stat="final"></span></div>
+              <div class="pc-label pc-label-err"><b>Error map</b></div>
+              <div class="pc-label pc-label-err"><b>Error map</b></div>
+            </div>
+            <div class="pc-hint" aria-hidden="true">Click to enable zoom</div>
+            <div class="pc-progress" aria-hidden="true" hidden></div>
+            <p class="pc-status" role="status"></p>
+          </div>
+          <div class="pc-footer">
+            <span class="pc-scene-meta"></span>
+            <span>Drag to rotate · Right-drag to pan · Click, then scroll to zoom · AUC (%) at 1 / 5 <span class="pc-stats-unit">cm</span></span>
+          </div>
+          <p class="sr-only pc-live" role="status" aria-live="polite"></p>
+          <noscript><p class="no-script-note">The interactive point cloud viewer needs JavaScript.</p></noscript>
         </div>
       </div>
     </section>
